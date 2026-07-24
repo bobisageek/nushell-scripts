@@ -26,3 +26,11 @@ export def hist_fzf [] {
 export def ztab [] {
   zellij action list-tabs -j | from json | get name | to text | fzf | zellij action go-to-tab-name $in
 }
+
+export def --wrapped cat [...args] {
+  if (which bat | is-not-empty) {
+    ^bat ...$args
+  } else {
+    ^cat ...$args
+  }
+}
