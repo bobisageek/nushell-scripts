@@ -117,7 +117,7 @@ keybind upsert {
     mode: [emacs, vi_insert, vi_normal]
     event: {
     send: executehostcommand
-    cmd: 'ztab'
+    cmd: 'zellij run -f -c -- nu -lc ztab'
   }
 }
 
