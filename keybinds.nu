@@ -78,24 +78,24 @@ keybind upsert {
 }
 
 keybind upsert {
-  name: cd_fzf_nder_dot_config
+  name: fzf_common_dirs
   modifier: control
   keycode: char_e
   mode: [emacs, vi_insert, vi_normal]
   event: {
     send: executehostcommand
-    cmd: 'cd_fzf ( $env.HOME | path join ".config") ["--max-depth" "1"]'
+    cmd: 'do -i --env { fzf_common_dirs | cd $in }'
   }
 }
 
 keybind upsert {
-  name: cd_fzf_and_edit_under_dot_config
+  name: fzf_and_edit_common_dirs
   modifier: control_shift
   keycode: char_e
   mode: [emacs, vi_insert, vi_normal]
   event: {
     send: executehostcommand
-    cmd: 'cd_fzf ( $env.HOME | path join ".config") ["--max-depth" "1"]; e'
+    cmd: 'do -i --env { fzf_common_dirs | cd $in; e }'
   }
 }
 
@@ -107,17 +107,6 @@ keybind upsert {
     event: {
     send: executehostcommand
     cmd: 'hist_fzf'
-  }
-}
-
-keybind upsert {
-  name: zellij_tab_switch
-    modifier: control
-    keycode: char_t
-    mode: [emacs, vi_insert, vi_normal]
-    event: {
-    send: executehostcommand
-    cmd: 'zellij run -f -c -- nu -lc ztab'
   }
 }
 
