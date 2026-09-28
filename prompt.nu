@@ -43,9 +43,8 @@ def last_exit_line [] {
 $env.config.shell_integration."osc2" = false
 $env.config.hooks.pre_execution = $env.config.hooks.pre_execution | append [
   {
-    let cl = commandline | split row ' ' | take while { not ($in | str starts-with '-')} | str join ' '
-    let path = abbreviate_path $env.PWD
-    print -n $"(ansi title)($path) ($cl)(ansi st)"
+    let cl = commandline | split row ' ' | take while { $in like '[a-zA-Z]' } | str join ' '
+    print -n $"(ansi title)($cl)(ansi st)"
   }
 ]
 
