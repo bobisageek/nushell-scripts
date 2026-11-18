@@ -4,6 +4,7 @@ export alias lll = ls -al
 export alias c = ^clear
 export alias e = ^$env.EDITOR
 export alias bbr = ^rlwrap bb
+export alias sizes = ^du -ms *
 
 export def --env mkcd [path] { mkdir $path; cd $path }
 export def --env "up" [count: int = 1] {
